@@ -11,6 +11,7 @@ repositories {
 }
 
 dependencies {
+    implementation("org.jfree:jfreechart:1.5.5")
     testImplementation(kotlin("test"))
     implementation("com.github.javafaker:javafaker:1.0.2")
 }
