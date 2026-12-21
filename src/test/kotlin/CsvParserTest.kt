@@ -7,7 +7,7 @@ import kotlin.test.assertNull
 
 class CsvParserTest {
     @Test
-    fun `blank agency is null and text is trimmed`() {
+    fun emptyAgency() {
         val player = assertNotNull(CsvParser.parseRow(" Anna ; Bears ; Boston ; dEfEnDeR ; Germany ;  ;100;20;3;2;1;0"))
         assertNull(player.agency)
         assertEquals("Anna", player.name)
@@ -19,7 +19,7 @@ class CsvParserTest {
     }
 
     @Test
-    fun `positions ignore case and spaces`() {
+    fun parsePositions() {
         assertEquals(Position.FORWARD, Position.fromCsvTokenOrNull(" forward "))
         assertEquals(Position.MIDFIELD, Position.fromCsvTokenOrNull("MiDfIeLd"))
         assertEquals(Position.GOALKEEPER, Position.fromCsvTokenOrNull(" goalkeeper "))
@@ -28,7 +28,7 @@ class CsvParserTest {
     }
 
     @Test
-    fun `all invalid numeric and required text fields skip rows`() {
+    fun skipInvalidRows() {
         val valid = "Anna;Bears;Boston;DEFENDER;Germany;Agency;100;20;3;2;1;0".split(';')
         val invalidRows = (0..11).filter { it != 5 }.map { index ->
             valid.toMutableList().apply { this[index] = "" }.joinToString(";")

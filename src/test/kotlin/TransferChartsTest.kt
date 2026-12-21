@@ -8,7 +8,7 @@ import javax.imageio.ImageIO
 
 class TransferChartsTest {
     @Test
-    fun `both charts are valid PNG images`() {
+    fun saveCharts() {
         val players = checkNotNull(javaClass.getResourceAsStream("/fakePlayersDirty.csv"))
             .bufferedReader().useLines { CsvParser.parse(it).players }
         val directory = createTempDirectory("transfer-charts").toFile()

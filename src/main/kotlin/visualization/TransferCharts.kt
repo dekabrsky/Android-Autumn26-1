@@ -18,7 +18,7 @@ object TransferCharts {
         require(players.isNotEmpty()) { "Нет данных для графиков" }
         outputDir.mkdirs()
 
-        // Стоимость переводим в миллионы, чтобы подписи осей были компактнее.
+        // Стоимость в миллионах
         val histogram = HistogramDataset()
         histogram.addSeries(
             "Игроки",
@@ -46,7 +46,7 @@ object TransferCharts {
         barRenderer.setSeriesOutlinePaint(0, Color.WHITE)
         ChartUtils.saveChartAsPNG(File(outputDir, "transfer-distribution.png"), distribution, 1100, 700)
 
-        // Box plot показывает медиану, квартили, разброс и выбросы.
+        // Стоимость по позициям
         val boxData = DefaultBoxAndWhiskerCategoryDataset()
         for (position in Position.entries) {
             val costs = players.filter { it.position == position }

@@ -1,17 +1,21 @@
-# Практика 1 — вариант 3
+# Практика 1. Вариант 3
 
-Выполнены задания 1, 2, 4 (обе визуализации варианта 3) и 5. Дополнительное задание 3 не выполнялось.
+Для запуска нужна Java 17.
 
-## Запуск (JDK 17)
+Windows:
+```bat
+gradlew.bat test
+gradlew.bat run
+```
 
-Windows: `gradlew.bat test`, затем `gradlew.bat run`.
+Linux:
+```bash
+./gradlew test
+./gradlew run
+```
 
-Linux/macOS: `./gradlew test`, затем `./gradlew run`.
+Программа читает fakePlayersDirty.csv и выводит результаты в консоль.
 
-Данные загружаются из `fakePlayersDirty.csv`. Консоль выводит количество обработанных и пропущенных строк и восемь ответов.
-
-В папке `build/reports/charts/` появятся два PNG:
-- `transfer-distribution.png` — гистограмма стоимости (12 интервалов).
-- `transfer-by-position.png` — диаграмма размаха: медиана, квартили и разброс стоимости для каждой позиции.
-
-Для сдачи приложите снимок консольного вывода и оба графика к Pull Request.
+Графики сохраняются в build/reports/charts:
+- transfer-distribution.png - гистограмма стоимости игроков
+- transfer-by-position.png - разброс стоимости по позициям

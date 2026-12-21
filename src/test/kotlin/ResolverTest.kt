@@ -14,42 +14,42 @@ class ResolverTest {
     private val clara = Player("Clara", wolves, Position.FORWARD, "Germany", "Alpha", 500, 20, 4, 2, 1, 3)
     private val resolver = Resolver(listOf(boris, clara, anna))
 
-    @Test fun `count players without agency`() {
+    @Test fun countWithoutAgency() {
         assertEquals(1, resolver.getCountWithoutAgency())
     }
 
-    @Test fun `best scorer among defenders`() {
+    @Test fun bestDefender() {
         assertEquals("Anna" to 10, resolver.getBestScorerDefender())
     }
 
-    @Test fun `position of most expensive German`() {
+    @Test fun expensiveGerman() {
         assertEquals("нападающий", resolver.getTheExpensiveGermanPlayerPosition())
     }
 
-    @Test fun `team with highest mean number of red cards`() {
+    @Test fun rudestTeam() {
         assertEquals(wolves, resolver.getTheRudestTeam())
     }
 
-    @Test fun `average costs are sorted by descending value`() {
+    @Test fun averageCost() {
         val result = resolver.getAverageTransferCostByPosition()
         assertEquals(listOf(Position.FORWARD, Position.DEFENDER), result.keys.toList())
         assertEquals(500.0, result.getValue(Position.FORWARD))
         assertEquals(200.0, result.getValue(Position.DEFENDER))
     }
 
-    @Test fun `value ranking resolves ties alphabetically`() {
+    @Test fun topPlayers() {
         assertEquals(listOf(anna, boris, clara), resolver.getMostValuablePlayers())
         val dan = clara.copy(name = "Dan", goals = 0, assists = 0)
         assertEquals(3, Resolver(listOf(dan, clara, boris, anna)).getMostValuablePlayers().size)
     }
 
-    @Test fun `most popular agency ignores absent agency and resolves ties alphabetically`() {
+    @Test fun popularAgency() {
         assertEquals(mapOf("Germany" to "Alpha"), resolver.getMostPopularAgencyByCountry())
         val extra = anna.copy(name = "Dan", agency = "Beta")
         assertEquals("Beta", Resolver(listOf(anna, boris, clara, extra)).getMostPopularAgencyByCountry()["Germany"])
     }
 
-    @Test fun `goal shares for odd and even medians`() {
+    @Test fun goalsShare() {
         assertEquals(300.0, resolver.getMedianTransferCost())
         assertEquals(200.0, Resolver(listOf(anna, boris)).getMedianTransferCost())
         val (below, above) = resolver.getGoalsShareByMedianCost()
